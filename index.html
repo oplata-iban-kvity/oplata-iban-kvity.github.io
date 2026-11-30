@@ -54,6 +54,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 .note{margin-top:16px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.qrbox svg{animation:in .3s ease}@keyframes in{from{opacity:0}}}
+.out .row{display:none}
+.out{border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -171,7 +173,7 @@ function render(){
   $('link').textContent = state.link || '—';
   $('pay').href = link;
   if(client){ $('sumbig').textContent = fmtSum(a)+' грн'; $('cliTo').textContent = fop.name + (o?' · замовлення '+o:''); $('hint').textContent='Натисніть кнопку на телефоні або відскануйте QR-код'; }
-  state.msg = ok ? `Оплата ${fmtSum(a)} грн${o?' (замовлення '+o+')':''} 💐\nНатисніть посилання — відкриється ваш банк із заповненим платежем:\n${state.link}\nПісля оплати надішліть, будь ласка, квитанцію в ${shop.contact} 🙏` : '';
+  state.msg = ok ? `Оплата ${fmtSum(a)} грн${o?' (замовлення '+o+')':''} 💐\nНатисніть посилання — відкриється ваш банк із заповненим платежем:\n${state.link}\nКоли оплатите, напишіть нам, будь ласка 🙏` : '';
   $('msg').disabled = !ok;
 }
 async function copy(text, btn, label){
